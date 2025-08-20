@@ -1,0 +1,9 @@
+# Allow SSH only from a trusted IP
+iptables -A INPUT -p tcp --dport 22 -s 192.168.1.10 -j ACCEPT
+
+# Allow HTTPS traffic
+iptables -A INPUT -p tcp --dport 443 -j ACCEPT
+
+# Drop all other inbound traffic
+iptables -A INPUT -j DROP
+
